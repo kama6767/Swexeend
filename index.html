@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111110">
+  <title>Abdulaziz Ermatov — COO & Co-Founder at TezCode</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: #111110;
+      color: #eeeae2;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .serif { font-family: 'Playfair Display', serif; }
+
+    .accent { color: #c9a77b; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-title {
+      animation: intro 1.2s ease forwards;
+    }
+
+    @keyframes intro {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Укажите имя файла вашего фото вместо 'photo.jpg' */
+    .portrait {
+      background:
+        linear-gradient(180deg, transparent 55%, #111110 100%),
+        url('images.jpg') center top/cover no-repeat;
+      filter: grayscale(100%) contrast(1.05);
+      transition: .6s ease;
+    }
+
+    .portrait:hover {
+      filter: grayscale(15%) contrast(1.02);
+    }
+
+    .nav-link { position: relative; }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -7px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #c9a77b;
+      transition: .3s;
+    }
+
+    .nav-link:hover::after { width: 100%; }
+
+    .quote-card {
+      border-top: 1px solid #373530;
+      transition: .4s;
+    }
+
+    .quote-card:hover {
+      border-color: #c9a77b;
+      padding-left: 15px;
+    }
+
+    ::selection { background: #c9a77b; color: #111; }
+
+    @media(max-width: 640px) {
+      .hero-title { font-size: 13vw; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-[#111110]/90 backdrop-blur-xl border-b border-white/10">
+    <nav class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+
+      <a href="#home" class="serif text-xl tracking-wide">
+        A<span class="accent">.</span>ERMATOV
+      </a>
+
+      <div class="hidden md:flex items-center gap-12 text-sm text-gray-400">
+        <a href="#home" class="nav-link hover:text-white transition">Главная</a>
+        <a href="#biography" class="nav-link hover:text-white transition">О персоне</a>
+        <a href="#quotes" class="nav-link hover:text-white transition">Цитаты и принципы</a>
+      </div>
+
+      <button id="menuBtn" class="md:hidden text-white" aria-label="Открыть меню">
+        <i data-lucide="menu"></i>
+      </button>
+    </nav>
+
+    <div id="mobileMenu" class="hidden md:hidden px-6 pb-6 space-y-5 text-gray-300 bg-[#111110] border-b border-white/10">
+      <a href="#home" class="block">Главная</a>
+      <a href="#biography" class="block">О персоне</a>
+      <a href="#quotes" class="block">Цитаты и принципы</a>
+    </div>
+  </header>
+
+
+  <!-- SECTION 01: HERO + BIOGRAPHY -->
+  <main>
+    <section id="home" class="min-h-screen pt-32 px-6 md:px-12 max-w-7xl mx-auto flex flex-col justify-center">
+
+      <div class="flex items-center gap-3 mb-10 hero-title">
+        <span class="w-8 h-px bg-[#c9a77b]"></span>
+        <p class="text-xs tracking-[.35em] uppercase text-gray-400">
+          COO & Co-Founder • TezCode • Tashkent
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-12 items-center">
+
+        <div class="md:col-span-8">
+          <h1 class="serif hero-title text-6xl md:text-8xl lg:text-[110px] leading-[.95] tracking-tight">
+            ABDULAZIZ<br>
+            <span class="accent italic">ERMATOV</span>
+          </h1>
+
+          <div class="mt-10 max-w-xl">
+            <p class="text-gray-200 text-lg md:text-xl leading-relaxed">
+              Операционный директор и сооснователь ташкентской ИИ-студии разработки <span class="accent">TezCode</span>.
+            </p>
+            <p class="mt-5 text-gray-400 text-sm leading-7">
+              Архитектор высоконагруженных систем, визионер бизнес-автоматизации и сторонник безупречной инженерной культуры. Объединяет управление процессами с глубокой технической экспертизой.
+            </p>
+
+            <a href="#biography" class="inline-flex items-center gap-4 mt-10 text-sm tracking-widest uppercase accent group">
+              Узнать историю
+              <i data-lucide="arrow-down-right" class="group-hover:translate-x-2 group-hover:translate-y-2 transition"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-4">
+          <div class="portrait h-[440px] md:h-[540px] relative overflow-hidden rounded-sm border border-white/10">
+            <div class="absolute bottom-6 left-6">
+              <p class="text-xs tracking-[.3em] uppercase text-white/60">TezCode Leadership</p>
+              <p class="serif text-2xl mt-2">Абдулазиз Ёрматов</p>
+            </div>
+          </div>
+          <p class="text-xs text-gray-500 mt-4 tracking-widest uppercase">
+            Ташкент, Узбекистан • AI Software Factory
+          </p>
+        </div>
+
+      </div>
+
+      <div class="border-t border-white/10 mt-24 pt-6 flex justify-between text-xs tracking-widest text-gray-500 uppercase">
+        <span>Инженерия • Архитектура • ИИ-агенты</span>
+        <span>01 / 02</span>
+      </div>
+    </section>
+
+
+    <!-- BIOGRAPHY -->
+    <section id="biography" class="py-28 px-6 md:px-12 max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-12 gap-12">
+
+        <div class="md:col-span-4 reveal">
+          <p class="accent text-xs tracking-[.3em] uppercase">01 — Биография и роль</p>
+          <h2 class="serif text-5xl mt-6 leading-tight">
+            За гранью<br>кода<span class="accent">.</span>
+          </h2>
+
+          <div class="mt-10 space-y-4 border-l border-[#c9a77b]/40 pl-5 text-xs tracking-wider text-gray-400 uppercase">
+            <div>
+              <span class="text-gray-600 block">Стек технологий</span>
+              <span class="text-gray-200">NestJS • Prisma • React • React Native</span>
+            </div>
+            <div>
+              <span class="text-gray-600 block">Ключевые системы</span>
+              <span class="text-gray-200">RAOS • CoreMed • MaxSavdo • AI Office</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 md:col-start-6 reveal">
+          <p class="text-2xl md:text-3xl serif leading-relaxed text-gray-200">
+            «Сильный IT-продукт строится на стыке точного инженерного расчета и выстроенных операционных процессов».
+          </p>
+
+          <div class="w-16 h-px bg-[#c9a77b] my-10"></div>
+
+          <div class="space-y-6 text-gray-400 leading-8 text-base">
+            <p>
+              В роли <strong class="text-gray-200 font-medium">COO и сооснователя TezCode</strong> Абдулазиз Ёрматов выстраивает работу студии как современной «фабрики ИИ-решений» (AI Software Factory), соединяя операционное управление, юридическую архитектуру и контроль качества разработки.
+            </p>
+            <p>
+              Он лично курирует ключевые архитектурные решения и проводит глубокий аудит безопасности кода перед релизами. Под его руководством создаются и масштабируются флагманские цифровые продукты Узбекистана — от умной кассы <strong class="text-gray-200 font-medium">RAOS</strong> и медицинской платформы <strong class="text-gray-200 font-medium">CoreMed</strong> до экосистемы <strong class="text-gray-200 font-medium">MaxSavdo</strong> и автономных ИИ-агентов <strong class="text-gray-200 font-medium">AI Office</strong>.
+            </p>
+          </div>
+
+          <p class="text-gray-500 text-xs mt-8 uppercase tracking-widest">
+            Эксперт AISolution Blog • Архитектор цифровых экосистем
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 02: QUOTES -->
+    <section id="quotes" class="bg-[#191917] py-28 px-6 md:px-12 border-t border-white/5">
+
+      <div class="max-w-7xl mx-auto">
+
+        <div class="flex justify-between items-end mb-20 reveal">
+          <div>
+            <p class="accent text-xs tracking-[.3em] uppercase">02 — Философия и принципы</p>
+            <h2 class="serif text-5xl md:text-7xl mt-6">
+              СЛОВА, КОТОРЫЕ<br>
+              <span class="italic accent">ИМЕЮТ ВЕС.</span>
+            </h2>
+          </div>
+          <span class="hidden md:block text-xs text-gray-500 tracking-widest uppercase">
+            Инженерия / Бизнес / Видение
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-x-20">
+
+          <article class="quote-card py-12 reveal">
+            <span class="serif text-6xl accent leading-none">“</span>
+            <h3 class="serif text-2xl md:text-3xl leading-snug mt-4 text-gray-100">
+              Настоящее качество продукта рождается до релиза — в чистой архитектуре, строгом код-ревью и внимании к каждой детали безопасности.
+            </h3>
+            <p class="text-xs text-gray-500 uppercase tracking-widest mt-8">
+              01 · О стандартах разработки
+            </p>
+          </article>
+
+          <article class="quote-card py-12 reveal">
+            <span class="serif text-6xl accent leading-none">“</span>
+            <h3 class="serif text-2xl md:text-3xl leading-snug mt-4 text-gray-100">
+              Искусственный интеллект в бизнесе — это не просто модный чат-бот, а система агентов, которая берет на себя рутину целых отделов и дает измеримый результат.
+            </h3>
